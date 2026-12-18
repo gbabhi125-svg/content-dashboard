@@ -1,8 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { login } from "./helpers";
 
 test.describe("Favorites and navigation", () => {
   test("favoriting a card surfaces it in the Favorites section", async ({ page }) => {
-    await page.goto("/");
+    await login(page);
 
     const firstCard = page.getByTestId("content-card").first();
     await expect(firstCard).toBeVisible();
@@ -16,7 +17,7 @@ test.describe("Favorites and navigation", () => {
   });
 
   test("toggling dark mode updates the page theme", async ({ page }) => {
-    await page.goto("/");
+    await login(page);
     const html = page.locator("html");
     await expect(html).not.toHaveClass(/dark/);
 
@@ -25,7 +26,7 @@ test.describe("Favorites and navigation", () => {
   });
 
   test("changing category preferences updates the feed", async ({ page }) => {
-    await page.goto("/");
+    await login(page);
     await page.getByRole("button", { name: "Preferences" }).click();
 
     const dialog = page.getByRole("dialog", { name: /content preferences/i });
@@ -35,5 +36,13 @@ test.describe("Favorites and navigation", () => {
     await page.getByLabel("Close preferences").click();
 
     await expect(page.getByTestId("content-card").first()).toBeVisible();
+  });
+
+  test("signing out returns to the login screen", async ({ page }) => {
+    await login(page);
+    await page.getByRole("button", { name: "Account menu" }).click();
+    await page.getByRole("button", { name: /sign out/i }).click();
+
+    await expect(page.getByRole("heading", { name: /sign in to continue/i })).toBeVisible();
   });
 });

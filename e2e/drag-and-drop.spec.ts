@@ -1,8 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { login } from "./helpers";
 
 test.describe("Drag-and-drop reordering", () => {
   test("reordering two cards persists the new order", async ({ page }) => {
-    await page.goto("/");
+    await login(page);
 
     const cards = page.getByTestId("content-card");
     await expect(cards.first()).toBeVisible();

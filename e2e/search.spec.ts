@@ -1,8 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { login } from "./helpers";
 
 test.describe("Search", () => {
   test("filters the personalized feed as the user types", async ({ page }) => {
-    await page.goto("/");
+    await login(page);
 
     const searchBox = page.getByRole("searchbox", { name: /search content/i });
     await expect(searchBox).toBeVisible();
@@ -29,7 +30,7 @@ test.describe("Search", () => {
   });
 
   test("clearing the search restores the full feed", async ({ page }) => {
-    await page.goto("/");
+    await login(page);
     const searchBox = page.getByRole("searchbox", { name: /search content/i });
 
     await searchBox.fill("zzzzznoresults");
