@@ -1,0 +1,53 @@
+"use client";
+
+import { useMemo } from "react";
+import { ContentGrid } from "./ContentGrid";
+import { Spinner } from "@/components/ui/Spinner";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { useAppSelector } from "@/store/hooks";
+import { useDebouncedValue } from "@/lib/useDebouncedValue";
+import { useContentFeed } from "@/lib/useContentFeed";
+import type { ContentSource } from "@/types/content";
+
+const SOURCES: ContentSource[] = ["news", "recommendation", "social"];
+
+export function TrendingSection() {
+  const categories = useAppSelector((state) => state.preferences.categories);
+  const rawSearch = useAppSelector((state) => state.ui.searchQuery);
+  const search = useDebouncedValue(rawSearch);
+
+  const { items, isLoading, isError } = useContentFeed({
+    sources: SOURCES,
+    categories,
+    search,
+  });
+
+  const trending = useMemo(
+    () => [...items].sort((a, b) => b.trendingScore - a.trendingScore).slice(0, 12),
+    [items]
+  );
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center py-16">
+        <Spinner size={32} />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <EmptyState
+        variant="error"
+        title="Couldn't load trending content"
+        description="Please try again shortly."
+      />
+    );
+  }
+
+  if (trending.length === 0) {
+    return <EmptyState title="Nothing trending yet" description="Check back soon." />;
+  }
+
+  return <ContentGrid section="trending" items={trending} />;
+}
