@@ -14,6 +14,8 @@ import preferencesReducer from "./slices/preferencesSlice";
 import favoritesReducer from "./slices/favoritesSlice";
 import feedOrderReducer from "./slices/feedOrderSlice";
 import uiReducer from "./slices/uiSlice";
+import authReducer from "./slices/authSlice";
+import liveReducer from "./slices/liveSlice";
 import { contentApi } from "./api/contentApi";
 
 const rootReducer = combineReducers({
@@ -21,15 +23,17 @@ const rootReducer = combineReducers({
   favorites: favoritesReducer,
   feedOrder: feedOrderReducer,
   ui: uiReducer,
+  auth: authReducer,
+  live: liveReducer,
   [contentApi.reducerPath]: contentApi.reducer,
 });
 
 const persistConfig = {
   key: "content-dashboard",
   storage,
-  // Only persist what should survive a reload; RTK Query cache and
-  // transient ui state (search text, active tab) are left out.
-  whitelist: ["preferences", "favorites", "feedOrder"],
+  // Only persist what should survive a reload; RTK Query cache, the live
+  // SSE queue, and transient ui state (search text, active tab) are left out.
+  whitelist: ["preferences", "favorites", "feedOrder", "auth"],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

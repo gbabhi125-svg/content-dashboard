@@ -8,6 +8,8 @@ import preferencesReducer from "@/store/slices/preferencesSlice";
 import favoritesReducer from "@/store/slices/favoritesSlice";
 import feedOrderReducer from "@/store/slices/feedOrderSlice";
 import uiReducer from "@/store/slices/uiSlice";
+import authReducer from "@/store/slices/authSlice";
+import liveReducer from "@/store/slices/liveSlice";
 import { contentApi } from "@/store/api/contentApi";
 import type { RootState } from "@/store";
 
@@ -16,6 +18,8 @@ const rootReducer = combineReducers({
   favorites: favoritesReducer,
   feedOrder: feedOrderReducer,
   ui: uiReducer,
+  auth: authReducer,
+  live: liveReducer,
   [contentApi.reducerPath]: contentApi.reducer,
 });
 
