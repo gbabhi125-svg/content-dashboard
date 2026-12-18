@@ -1,0 +1,69 @@
+"use client";
+
+import clsx from "clsx";
+import { Flame, Heart, LayoutGrid, Settings } from "lucide-react";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { setActiveSection, DashboardSection } from "@/store/slices/uiSlice";
+
+const NAV_ITEMS: { key: DashboardSection; label: string; icon: typeof LayoutGrid }[] = [
+  { key: "feed", label: "Personalized Feed", icon: LayoutGrid },
+  { key: "trending", label: "Trending", icon: Flame },
+  { key: "favorites", label: "Favorites", icon: Heart },
+];
+
+export function Sidebar({ onOpenSettings }: { onOpenSettings: () => void }) {
+  const dispatch = useAppDispatch();
+  const activeSection = useAppSelector((state) => state.ui.activeSection);
+  const favoritesCount = useAppSelector((state) => Object.keys(state.favorites.items).length);
+  const sidebarOpen = useAppSelector((state) => state.ui.sidebarOpen);
+
+  return (
+    <aside
+      className={clsx(
+        "shrink-0 border-r border-border-color bg-surface transition-all duration-200",
+        sidebarOpen ? "w-64 px-4" : "w-0 overflow-hidden px-0 md:w-20 md:px-2"
+      )}
+    >
+      <div className="flex h-16 items-center gap-2 px-1">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500 font-bold text-white">
+          C
+        </div>
+        {sidebarOpen && <span className="font-semibold text-foreground">ContentHub</span>}
+      </div>
+
+      <nav className="mt-4 flex flex-col gap-1" aria-label="Dashboard sections">
+        {NAV_ITEMS.map(({ key, label, icon: Icon }) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => dispatch(setActiveSection(key))}
+            aria-current={activeSection === key ? "page" : undefined}
+            className={clsx(
+              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition",
+              activeSection === key
+                ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-300"
+                : "text-slate-500 hover:bg-surface-muted hover:text-foreground"
+            )}
+          >
+            <Icon className="h-4 w-4 shrink-0" />
+            {sidebarOpen && <span className="flex-1 text-left">{label}</span>}
+            {sidebarOpen && key === "favorites" && favoritesCount > 0 && (
+              <span className="rounded-full bg-indigo-500 px-2 py-0.5 text-xs text-white">
+                {favoritesCount}
+              </span>
+            )}
+          </button>
+        ))}
+
+        <button
+          type="button"
+          onClick={onOpenSettings}
+          className="mt-2 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-500 transition hover:bg-surface-muted hover:text-foreground"
+        >
+          <Settings className="h-4 w-4 shrink-0" />
+          {sidebarOpen && <span>Preferences</span>}
+        </button>
+      </nav>
+    </aside>
+  );
+}

@@ -1,0 +1,33 @@
+"use client";
+
+import { Menu, User } from "lucide-react";
+import { SearchBar } from "@/components/ui/SearchBar";
+import { DarkModeToggle } from "@/components/ui/DarkModeToggle";
+import { useAppDispatch } from "@/store/hooks";
+import { toggleSidebar } from "@/store/slices/uiSlice";
+
+export function Header() {
+  const dispatch = useAppDispatch();
+
+  return (
+    <header className="flex h-16 shrink-0 items-center gap-4 border-b border-border-color bg-surface px-4">
+      <button
+        type="button"
+        aria-label="Toggle sidebar"
+        onClick={() => dispatch(toggleSidebar())}
+        className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-surface-muted"
+      >
+        <Menu className="h-5 w-5" />
+      </button>
+
+      <SearchBar />
+
+      <div className="ml-auto flex items-center gap-3">
+        <DarkModeToggle />
+        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-muted text-slate-500">
+          <User className="h-4 w-4" />
+        </div>
+      </div>
+    </header>
+  );
+}
