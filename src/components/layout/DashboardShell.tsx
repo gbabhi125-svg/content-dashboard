@@ -2,28 +2,44 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
 import { DarkModeSync } from "./DarkModeSync";
+import { I18nSync } from "./I18nSync";
 import { PreferencesPanel } from "@/components/settings/PreferencesPanel";
+import { LoginScreen } from "@/components/auth/LoginScreen";
 import { FeedSection } from "@/components/feed/FeedSection";
 import { TrendingSection } from "@/components/feed/TrendingSection";
 import { FavoritesSection } from "@/components/feed/FavoritesSection";
 import { useAppSelector } from "@/store/hooks";
 
-const SECTION_TITLES: Record<string, string> = {
-  feed: "Personalized Feed",
-  trending: "Trending Now",
-  favorites: "Your Favorites",
+const SECTION_TITLE_KEYS: Record<string, string> = {
+  feed: "section_feed",
+  trending: "section_trending",
+  favorites: "section_favorites",
 };
 
 export function DashboardShell() {
+  const { t } = useTranslation();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const activeSection = useAppSelector((state) => state.ui.activeSection);
+  const user = useAppSelector((state) => state.auth.user);
+
+  if (!user) {
+    return (
+      <>
+        <DarkModeSync />
+        <I18nSync />
+        <LoginScreen />
+      </>
+    );
+  }
 
   return (
     <div className="flex h-screen overflow-hidden bg-background">
       <DarkModeSync />
+      <I18nSync />
       <Sidebar onOpenSettings={() => setSettingsOpen(true)} />
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -40,7 +56,7 @@ export function DashboardShell() {
                 transition={{ duration: 0.2 }}
               >
                 <h1 className="mb-6 text-2xl font-semibold text-foreground">
-                  {SECTION_TITLES[activeSection]}
+                  {t(SECTION_TITLE_KEYS[activeSection])}
                 </h1>
 
                 {activeSection === "feed" && <FeedSection />}

@@ -1,8 +1,10 @@
 "use client";
 
-import { Menu, User } from "lucide-react";
+import { Menu } from "lucide-react";
 import { SearchBar } from "@/components/ui/SearchBar";
 import { DarkModeToggle } from "@/components/ui/DarkModeToggle";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { ProfileMenu } from "@/components/auth/ProfileMenu";
 import { useAppDispatch } from "@/store/hooks";
 import { toggleSidebar } from "@/store/slices/uiSlice";
 
@@ -23,10 +25,9 @@ export function Header() {
       <SearchBar />
 
       <div className="ml-auto flex items-center gap-3">
+        <LanguageSwitcher />
         <DarkModeToggle />
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-muted text-slate-500">
-          <User className="h-4 w-4" />
-        </div>
+        <ProfileMenu />
       </div>
     </header>
   );
