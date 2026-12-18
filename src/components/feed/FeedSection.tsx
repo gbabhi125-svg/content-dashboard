@@ -6,6 +6,7 @@ import "@/i18n/config";
 import { ContentGrid } from "./ContentGrid";
 import { InfiniteSentinel } from "./InfiniteSentinel";
 import { LiveBanner } from "./LiveBanner";
+import { CategoryDonut } from "./CategoryDonut";
 import { Spinner } from "@/components/ui/Spinner";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { useAppSelector } from "@/store/hooks";
@@ -63,6 +64,7 @@ export function FeedSection() {
         <EmptyState title={t("empty_feed_title")} description={t("empty_feed_description")} />
       ) : (
         <>
+          <CategoryDonut items={items} />
           <ContentGrid section="feed" items={items} />
           <InfiniteSentinel onVisible={handleVisible} disabled={!hasMore || isFetching} />
           {isFetching && (
@@ -70,7 +72,7 @@ export function FeedSection() {
               <Spinner />
             </div>
           )}
-          {!hasMore && <p className="py-2 text-center text-sm text-slate-400">{t("caught_up")}</p>}
+          {!hasMore && <p className="py-2 text-center text-sm text-foreground/40">{t("caught_up")}</p>}
         </>
       )}
     </div>
