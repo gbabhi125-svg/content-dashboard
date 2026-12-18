@@ -4,7 +4,6 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import "@/i18n/config";
 import { ContentGrid } from "./ContentGrid";
-import { TrendingNetwork } from "./TrendingNetwork";
 import { Spinner } from "@/components/ui/Spinner";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { useAppSelector } from "@/store/hooks";
@@ -55,10 +54,5 @@ export function TrendingSection() {
     );
   }
 
-  return (
-    <>
-      <TrendingNetwork items={trending} />
-      <ContentGrid section="trending" items={trending} />
-    </>
-  );
+  return <ContentGrid section="trending" items={trending} />;
 }

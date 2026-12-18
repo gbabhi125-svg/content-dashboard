@@ -27,11 +27,11 @@ export function Sidebar({ onOpenSettings }: { onOpenSettings: () => void }) {
       )}
     >
       <div className="flex h-16 items-center gap-2 px-1">
-        <div className="neon-text flex h-8 w-8 items-center justify-center rounded-lg border border-[color:var(--neon-teal)] text-[color:var(--neon-teal)] shadow-[var(--glow-teal)]">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[color:var(--accent)] text-[color:var(--accent)]">
           C
         </div>
         {sidebarOpen && (
-          <span className="neon-text font-semibold text-foreground">{t("app_name")}</span>
+          <span className="font-semibold text-foreground">{t("app_name")}</span>
         )}
       </div>
 
@@ -43,16 +43,16 @@ export function Sidebar({ onOpenSettings }: { onOpenSettings: () => void }) {
             onClick={() => dispatch(setActiveSection(key))}
             aria-current={activeSection === key ? "page" : undefined}
             className={clsx(
-              "neon-text flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition",
+              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition",
               activeSection === key
-                ? "border border-[color:var(--neon-teal)] bg-[color:var(--neon-teal)]/10 text-[color:var(--neon-teal)] shadow-[var(--glow-teal)]"
+                ? "border border-[color:var(--accent)] bg-[color:var(--accent)]/10 text-[color:var(--accent)]"
                 : "text-foreground/50 hover:bg-surface-muted hover:text-foreground"
             )}
           >
             <Icon className="h-4 w-4 shrink-0" />
             {sidebarOpen && <span className="flex-1 text-left">{t(labelKey)}</span>}
             {sidebarOpen && key === "favorites" && favoritesCount > 0 && (
-              <span className="rounded-full border border-[color:var(--neon-pink)] bg-[color:var(--neon-pink)]/10 px-2 py-0.5 text-xs text-[color:var(--neon-pink)]">
+              <span className="rounded-full border border-[color:var(--accent-rose)] bg-[color:var(--accent-rose)]/10 px-2 py-0.5 text-xs text-[color:var(--accent-rose)]">
                 {favoritesCount}
               </span>
             )}
@@ -62,7 +62,7 @@ export function Sidebar({ onOpenSettings }: { onOpenSettings: () => void }) {
         <button
           type="button"
           onClick={onOpenSettings}
-          className="neon-text mt-2 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground/50 transition hover:bg-surface-muted hover:text-foreground"
+          className="mt-2 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground/50 transition hover:bg-surface-muted hover:text-foreground"
         >
           <Settings className="h-4 w-4 shrink-0" />
           {sidebarOpen && <span>{t("nav_preferences")}</span>}

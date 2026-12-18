@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState, type CSSProperties } from "react";
+import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
 import { useAppDispatch } from "@/store/hooks";
 import { signIn } from "@/store/slices/authSlice";
@@ -30,14 +30,13 @@ export function LoginScreen() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="obsidian-card w-full max-w-sm rounded-2xl p-8"
-        style={{ "--glow-color": "rgba(45, 212, 191, 0.4)", "--glow-x": "90%", "--glow-y": "0%" } as CSSProperties}
+        className="glass-panel w-full max-w-sm rounded-2xl p-8"
       >
         <div className="mb-6 flex items-center gap-2">
-          <div className="neon-text flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--neon-teal)] text-[color:var(--neon-teal)] shadow-[var(--glow-teal)]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[color:var(--accent)] font-bold text-white">
             C
           </div>
-          <span className="neon-text text-lg font-semibold text-foreground">ContentHub</span>
+          <span className="text-lg font-semibold text-foreground">ContentHub</span>
         </div>
 
         <h1 className="text-xl font-semibold text-foreground">Sign in to continue</h1>
@@ -56,7 +55,7 @@ export function LoginScreen() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Jane Doe"
-              className="w-full rounded-lg border border-border-color bg-transparent px-3 py-2 text-sm outline-none focus:border-[color:var(--neon-teal)] focus:shadow-[var(--glow-teal)]"
+              className="w-full rounded-lg border border-border-color bg-transparent px-3 py-2 text-sm outline-none focus:border-[color:var(--accent)]"
             />
           </div>
 
@@ -72,15 +71,15 @@ export function LoginScreen() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="jane@example.com"
-              className="w-full rounded-lg border border-border-color bg-transparent px-3 py-2 text-sm outline-none focus:border-[color:var(--neon-teal)] focus:shadow-[var(--glow-teal)]"
+              className="w-full rounded-lg border border-border-color bg-transparent px-3 py-2 text-sm outline-none focus:border-[color:var(--accent)]"
             />
           </div>
 
-          {error && <p className="text-sm text-[color:var(--neon-pink)]">{error}</p>}
+          {error && <p className="text-sm text-[color:var(--accent-rose)]">{error}</p>}
 
           <button
             type="submit"
-            className="neon-text mt-2 w-full rounded-lg border border-[color:var(--neon-teal)] bg-[color:var(--neon-teal)]/10 px-4 py-2 text-sm font-medium text-[color:var(--neon-teal)] shadow-[var(--glow-teal)] transition hover:bg-[color:var(--neon-teal)]/20"
+            className="mt-2 w-full rounded-lg bg-[color:var(--accent)] px-4 py-2 text-sm font-medium text-white transition hover:brightness-110"
           >
             Continue
           </button>

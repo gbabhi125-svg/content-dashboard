@@ -34,7 +34,7 @@ export function ContentGrid({ section, items, draggable = true }: ContentGridPro
   return (
     <div
       data-testid="content-grid"
-      className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
     >
       {orderedItems.map((item, index) => (
         <ContentCard
@@ -44,10 +44,6 @@ export function ContentGrid({ section, items, draggable = true }: ContentGridPro
           index={index}
           orderedIds={orderedIds}
           draggable={draggable}
-          // Bento mosaic: every 5th tile (starting with the very first) is a
-          // big feature tile, the rest are regular - an asymmetric grid
-          // rather than a uniform one.
-          featured={index % 5 === 0}
         />
       ))}
     </div>

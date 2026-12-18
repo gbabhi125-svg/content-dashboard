@@ -24,14 +24,14 @@ export function SearchBar() {
         placeholder={t("search_placeholder")}
         value={query}
         onChange={(e) => dispatch(setSearchQuery(e.target.value))}
-        className="glass-panel w-full rounded-full py-2 pl-9 pr-9 text-sm outline-none transition focus:border-[color:var(--neon-teal)] focus:shadow-[var(--glow-teal)]"
+        className="glass-panel w-full rounded-full py-2 pl-9 pr-9 text-sm outline-none transition focus:border-[color:var(--accent)]"
       />
       {query && (
         <button
           type="button"
           aria-label="Clear search"
           onClick={() => dispatch(setSearchQuery(""))}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-[color:var(--neon-pink)]"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-[color:var(--accent-rose)]"
         >
           <X className="h-4 w-4" />
         </button>

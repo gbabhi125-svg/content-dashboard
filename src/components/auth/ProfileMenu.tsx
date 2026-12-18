@@ -28,7 +28,7 @@ export function ProfileMenu() {
         type="button"
         aria-label="Account menu"
         onClick={() => setOpen((o) => !o)}
-        className="neon-text flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--neon-teal)] text-sm font-semibold text-[color:var(--neon-teal)] shadow-[var(--glow-teal)]"
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--accent)] text-sm font-semibold text-[color:var(--accent)]"
         style={{ backgroundColor: `${user.avatarColor}22` }}
       >
         {initial}
@@ -54,14 +54,14 @@ export function ProfileMenu() {
                     id="profile-name"
                     value={nameDraft}
                     onChange={(e) => setNameDraft(e.target.value)}
-                    className="rounded-lg border border-border-color bg-transparent px-2 py-1.5 text-sm outline-none focus:border-[color:var(--neon-teal)]"
+                    className="rounded-lg border border-border-color bg-transparent px-2 py-1.5 text-sm outline-none focus:border-[color:var(--accent)]"
                     autoFocus
                   />
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={saveName}
-                      className="neon-text flex-1 rounded-lg border border-[color:var(--neon-teal)] bg-[color:var(--neon-teal)]/10 px-2 py-1.5 text-xs font-medium text-[color:var(--neon-teal)] hover:bg-[color:var(--neon-teal)]/20"
+                      className="flex-1 rounded-lg border border-[color:var(--accent)] bg-[color:var(--accent)]/10 px-2 py-1.5 text-xs font-medium text-[color:var(--accent)] hover:bg-[color:var(--accent)]/20"
                     >
                       Save
                     </button>
@@ -93,7 +93,7 @@ export function ProfileMenu() {
                   <button
                     type="button"
                     onClick={() => dispatch(signOut())}
-                    className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-[color:var(--neon-pink)] hover:bg-[color:var(--neon-pink)]/10"
+                    className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-[color:var(--accent-rose)] hover:bg-[color:var(--accent-rose)]/10"
                   >
                     <LogOut className="h-4 w-4" /> Sign out
                   </button>

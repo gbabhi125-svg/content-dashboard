@@ -14,7 +14,7 @@ export function EmptyState({ title, description, variant = "empty" }: EmptyState
       className="glass-panel flex flex-col items-center justify-center gap-2 rounded-xl border-dashed p-10 text-center"
     >
       <Icon
-        className={variant === "error" ? "h-8 w-8 text-[color:var(--neon-pink)]" : "h-8 w-8 text-[color:var(--neon-teal)]"}
+        className={variant === "error" ? "h-8 w-8 text-[color:var(--accent-rose)]" : "h-8 w-8 text-[color:var(--accent)]"}
         aria-hidden
       />
       <p className="font-medium text-foreground">{title}</p>

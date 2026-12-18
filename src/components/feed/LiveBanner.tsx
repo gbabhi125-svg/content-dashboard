@@ -43,7 +43,7 @@ export function LiveBanner({ categories }: { categories: ContentCategory[] }) {
           exit={{ opacity: 0, y: -8, height: 0 }}
           onClick={() => dispatch(revealPending())}
           data-testid="live-banner"
-          className="glass-panel glass-panel-pink neon-text flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-[color:var(--neon-pink)] transition hover:bg-[color:var(--neon-pink)]/10"
+          className="glass-panel flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-[color:var(--accent-rose)] transition hover:bg-[color:var(--accent-rose)]/10"
         >
           <Radio className="h-4 w-4 animate-pulse" />
           {t(pendingCount === 1 ? "live_new_posts_one" : "live_new_posts_other", {

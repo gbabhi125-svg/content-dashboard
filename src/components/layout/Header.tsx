@@ -17,7 +17,7 @@ export function Header() {
         type="button"
         aria-label="Toggle sidebar"
         onClick={() => dispatch(toggleSidebar())}
-        className="flex h-9 w-9 items-center justify-center rounded-lg text-foreground/50 hover:bg-surface-muted hover:text-[color:var(--neon-teal)]"
+        className="flex h-9 w-9 items-center justify-center rounded-lg text-foreground/50 hover:bg-surface-muted hover:text-[color:var(--accent)]"
       >
         <Menu className="h-5 w-5" />
       </button>

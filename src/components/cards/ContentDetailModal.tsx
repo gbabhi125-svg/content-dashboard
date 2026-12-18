@@ -44,17 +44,16 @@ export function ContentDetailModal({
             className="glass-panel fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl"
           >
             <div className="relative h-48 w-full bg-surface-muted">
-              <Image src={item.imageUrl} alt="" fill unoptimized className="object-cover opacity-85" />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+              <Image src={item.imageUrl} alt="" fill unoptimized className="object-cover" />
               <button
                 type="button"
                 aria-label="Close"
                 onClick={onClose}
-                className="glass-panel glass-panel-pink absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-[color:var(--neon-pink)] hover:scale-110"
+                className="glass-panel absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-foreground/70 hover:scale-110"
               >
                 <X className="h-4 w-4" />
               </button>
-              <span className="neon-text absolute left-2 top-2 rounded-full border border-[color:var(--neon-teal)] bg-black/50 px-2 py-0.5 text-[10px] uppercase tracking-wide text-[color:var(--neon-teal)]">
+              <span className="absolute left-2 top-2 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-white">
                 {item.category}
               </span>
             </div>
@@ -62,9 +61,9 @@ export function ContentDetailModal({
             <div className="flex max-h-[50vh] flex-col gap-3 overflow-y-auto p-5">
               <h2 className="text-lg font-semibold text-foreground">{item.title}</h2>
               <p className="text-sm leading-relaxed text-foreground/60">{item.description}</p>
-              <div className="neon-text flex items-center justify-between border-t border-border-color pt-3 text-xs text-foreground/50">
+              <div className="flex items-center justify-between border-t border-border-color pt-3 text-xs text-foreground/50">
                 <span>{item.author}</span>
-                <span className="flex items-center gap-1 text-[color:var(--neon-teal)]">
+                <span className="flex items-center gap-1">
                   <TrendingUp className="h-3 w-3" /> {item.trendingScore} trending
                 </span>
               </div>

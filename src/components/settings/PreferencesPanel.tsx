@@ -46,14 +46,14 @@ export function PreferencesPanel({ open, onClose }: { open: boolean; onClose: ()
             className="glass-panel fixed right-0 top-0 z-50 h-full w-full max-w-sm rounded-none border-y-0 border-r-0 p-6"
           >
             <div className="flex items-center justify-between">
-              <h2 className="neon-text text-lg font-semibold text-foreground">
+              <h2 className="text-lg font-semibold text-foreground">
                 {t("preferences_title")}
               </h2>
               <button
                 type="button"
                 aria-label="Close preferences"
                 onClick={onClose}
-                className="rounded-full p-1 text-foreground/40 hover:bg-surface-muted hover:text-[color:var(--neon-pink)]"
+                className="rounded-full p-1 text-foreground/40 hover:bg-surface-muted hover:text-[color:var(--accent-rose)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -69,9 +69,9 @@ export function PreferencesPanel({ open, onClose }: { open: boolean; onClose: ()
                   <label
                     key={category}
                     className={clsx(
-                      "neon-text flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm transition",
+                      "flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm transition",
                       checked
-                        ? "border-[color:var(--neon-teal)] bg-[color:var(--neon-teal)]/10 text-[color:var(--neon-teal)] shadow-[var(--glow-teal)]"
+                        ? "border-[color:var(--accent)] bg-[color:var(--accent)]/10 text-[color:var(--accent)]"
                         : "border-border-color text-foreground/50 hover:bg-surface-muted"
                     )}
                   >

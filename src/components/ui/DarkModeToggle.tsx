@@ -15,7 +15,7 @@ export function DarkModeToggle() {
       aria-checked={darkMode}
       aria-label="Toggle dark mode"
       onClick={() => dispatch(toggleDarkMode())}
-      className="glass-panel flex h-9 w-9 items-center justify-center rounded-full text-foreground/60 transition hover:text-[color:var(--neon-teal)]"
+      className="glass-panel flex h-9 w-9 items-center justify-center rounded-full text-foreground/60 transition hover:text-[color:var(--accent)]"
     >
       {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>

@@ -1,43 +1,27 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* "Night" mode (default) - volumetric obsidian: near-black solid cards,
-     each lit by a single glowing color in one corner, not translucent glass. */
-  --background: #09090b;
-  --foreground: #f3f1ee;
-  --surface: #0e0e12;
-  --surface-muted: #15151b;
-  --border-color: rgba(255, 255, 255, 0.07);
-  --neon-teal: #2dd4bf;
-  --neon-pink: #e879c9;
-  --neon-purple: #a78bfa;
-  --neon-amber: #fbbf7d;
-  --neon-blue: #7dd3fc;
-  --neon-coral: #fb9a8a;
-  --glow-teal: 0 0 24px rgba(45, 212, 191, 0.25);
-  --glow-pink: 0 0 24px rgba(232, 121, 201, 0.25);
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-mono-display: var(--font-display);
+  --background: #f4f3fb;
+  --foreground: #1b1a2b;
+  --surface: rgba(255, 255, 255, 0.55);
+  --surface-muted: rgba(255, 255, 255, 0.35);
+  --border-color: rgba(255, 255, 255, 0.6);
+  --accent: #6d5bd0;
+  --accent-soft: rgba(109, 91, 208, 0.14);
+  --accent-rose: #c6467a;
 }
 
-/* "Dusk" mode - the same obsidian bento, lit slightly warmer/brighter */
 .dark {
-  --background: #121116;
-  --foreground: #f8f6f3;
-  --surface: #17161c;
-  --surface-muted: #1e1d25;
-  --border-color: rgba(255, 255, 255, 0.1);
-  --neon-teal: #5eead4;
-  --neon-pink: #f0a8e0;
-  --neon-purple: #c4b5fd;
-  --neon-amber: #fdd8ad;
-  --neon-blue: #a8e3fd;
-  --neon-coral: #fdbcb0;
-  --glow-teal: 0 0 26px rgba(94, 234, 212, 0.3);
-  --glow-pink: 0 0 26px rgba(240, 168, 224, 0.3);
+  --background: #0f0f1a;
+  --foreground: #ececf6;
+  --surface: rgba(255, 255, 255, 0.07);
+  --surface-muted: rgba(255, 255, 255, 0.05);
+  --border-color: rgba(255, 255, 255, 0.12);
+  --accent: #a78bfa;
+  --accent-soft: rgba(167, 139, 250, 0.16);
+  --accent-rose: #e68aad;
 }
 
 @theme inline {
@@ -52,12 +36,14 @@ body {
   position: relative;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-display);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Soft blurred glow orbs behind everything, like a nebula - the premium-dark-SaaS
-   look. Fixed + behind content, never intercepts clicks. */
+/* Two soft blurred color washes behind everything so the frosted glass
+   panels have something visible to blur - plain glassmorphism needs a
+   colorful backdrop, otherwise "frosted" just looks like flat gray. */
 body::before {
   content: "";
   position: fixed;
@@ -65,57 +51,19 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(700px circle at 8% -5%, rgba(167, 139, 250, 0.1), transparent 55%),
-    radial-gradient(600px circle at 100% 10%, rgba(45, 212, 191, 0.08), transparent 55%),
-    var(--background);
-  filter: blur(60px);
+    radial-gradient(600px circle at 10% 0%, rgba(109, 91, 208, 0.18), transparent 60%),
+    radial-gradient(520px circle at 95% 20%, rgba(45, 180, 170, 0.14), transparent 60%);
+  filter: blur(50px);
 }
 
-/* Volumetric obsidian surface: a solid near-black card (not translucent),
-   lit by a single glowing color pooled in one corner via --glow-color, which
-   each card sets inline per its category/accent. This is the "volume" - depth
-   from directional light, not from blur-and-transparency. */
-.obsidian-card {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border-color);
-  isolation: isolate;
-}
-
-.obsidian-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle at var(--glow-x, 85%) var(--glow-y, 15%),
-    var(--glow-color, rgba(167, 139, 250, 0.45)),
-    transparent 60%
-  );
-  opacity: 0.8;
-}
-
-/* Kept for small chips/controls that still want a frosted look (header,
-   search, buttons) over the obsidian background. */
+/* The one glassmorphism utility: frosted, translucent, soft-bordered.
+   Used on every card, modal, nav and control. */
 .glass-panel {
   background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-color);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-.glass-panel-pink {
-  border-color: rgba(255, 47, 168, 0.3);
-}
-
-.neon-text {
-  font-family: var(--font-mono-display);
-  letter-spacing: 0.04em;
-}
-
-@keyframes node-pulse {
-  0%, 100% { opacity: 0.55; r: var(--r, 4); }
-  50% { opacity: 1; r: calc(var(--r, 4) * 1.18); }
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
 }
 
 ::-webkit-scrollbar {
@@ -123,7 +71,6 @@ body::before {
   height: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--neon-teal);
+  background: var(--border-color);
   border-radius: 9999px;
-  box-shadow: var(--glow-teal);
 }
