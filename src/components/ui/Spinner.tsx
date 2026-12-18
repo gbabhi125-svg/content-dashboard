@@ -3,7 +3,7 @@ export function Spinner({ size = 24 }: { size?: number }) {
     <div
       role="status"
       aria-label="Loading"
-      className="inline-block animate-spin rounded-full border-2 border-slate-300 border-t-indigo-500 dark:border-slate-600 dark:border-t-indigo-400"
+      className="inline-block animate-spin rounded-full border-2 border-border-color border-t-[color:var(--neon-teal)]"
       style={{ width: size, height: size }}
     />
   );

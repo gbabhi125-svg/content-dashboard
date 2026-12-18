@@ -12,12 +12,12 @@ export function Header() {
   const dispatch = useAppDispatch();
 
   return (
-    <header className="flex h-16 shrink-0 items-center gap-4 border-b border-border-color bg-surface px-4">
+    <header className="glass-panel flex h-16 shrink-0 items-center gap-4 rounded-none border-x-0 border-t-0 px-4">
       <button
         type="button"
         aria-label="Toggle sidebar"
         onClick={() => dispatch(toggleSidebar())}
-        className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-surface-muted"
+        className="flex h-9 w-9 items-center justify-center rounded-lg text-foreground/50 hover:bg-surface-muted hover:text-[color:var(--neon-teal)]"
       >
         <Menu className="h-5 w-5" />
       </button>

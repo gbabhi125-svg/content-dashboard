@@ -11,11 +11,14 @@ export function EmptyState({ title, description, variant = "empty" }: EmptyState
   return (
     <div
       data-testid={variant === "error" ? "error-state" : "empty-state"}
-      className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border-color bg-surface-muted/50 p-10 text-center"
+      className="glass-panel flex flex-col items-center justify-center gap-2 rounded-xl border-dashed p-10 text-center"
     >
-      <Icon className="h-8 w-8 text-slate-400" aria-hidden />
+      <Icon
+        className={variant === "error" ? "h-8 w-8 text-[color:var(--neon-pink)]" : "h-8 w-8 text-[color:var(--neon-teal)]"}
+        aria-hidden
+      />
       <p className="font-medium text-foreground">{title}</p>
-      {description && <p className="max-w-sm text-sm text-slate-500">{description}</p>}
+      {description && <p className="max-w-sm text-sm text-foreground/60">{description}</p>}
     </div>
   );
 }

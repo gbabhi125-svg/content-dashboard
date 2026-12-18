@@ -55,7 +55,7 @@ export function DashboardShell() {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2 }}
               >
-                <h1 className="mb-6 text-2xl font-semibold text-foreground">
+                <h1 className="mb-6 text-2xl font-semibold text-foreground [text-shadow:var(--glow-teal)]">
                   {t(SECTION_TITLE_KEYS[activeSection])}
                 </h1>
 

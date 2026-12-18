@@ -79,8 +79,8 @@ export function ContentCard({ item, section, index, orderedIds, draggable = true
       whileHover={{ y: -4 }}
       data-testid="content-card"
       className={clsx(
-        "group flex flex-col overflow-hidden rounded-xl border bg-surface shadow-sm transition-shadow hover:shadow-md",
-        isOver ? "border-indigo-400" : "border-border-color",
+        "glass-panel group flex flex-col overflow-hidden rounded-xl transition-shadow",
+        isOver && "glass-panel-pink",
         draggable && "cursor-grab active:cursor-grabbing"
       )}
     >
@@ -91,9 +91,10 @@ export function ContentCard({ item, section, index, orderedIds, draggable = true
           alt=""
           fill
           unoptimized
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-cover opacity-80 transition-transform duration-300 group-hover:scale-105 group-hover:opacity-100"
         />
-        <span className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-white">
+        <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+        <span className="neon-text absolute left-2 top-2 rounded-full border border-[color:var(--neon-teal)] bg-black/50 px-2 py-0.5 text-[10px] uppercase tracking-wide text-[color:var(--neon-teal)]">
           {item.category}
         </span>
         <button
@@ -101,19 +102,19 @@ export function ContentCard({ item, section, index, orderedIds, draggable = true
           aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
           aria-pressed={isFavorite}
           onClick={() => dispatch(toggleFavorite(item))}
-          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow transition hover:scale-110 dark:bg-slate-900/80"
+          className="glass-panel glass-panel-pink absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-[color:var(--neon-pink)] transition hover:scale-110"
         >
-          <Heart className={clsx("h-4 w-4", isFavorite && "fill-rose-500 text-rose-500")} />
+          <Heart className={clsx("h-4 w-4", isFavorite && "fill-[color:var(--neon-pink)]")} />
         </button>
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="line-clamp-2 font-semibold leading-snug text-foreground">{item.title}</h3>
-        <p className="line-clamp-2 flex-1 text-sm text-slate-500">{item.description}</p>
+        <p className="line-clamp-2 flex-1 text-sm text-foreground/60">{item.description}</p>
 
-        <div className="mt-1 flex items-center justify-between text-xs text-slate-400">
+        <div className="neon-text mt-1 flex items-center justify-between text-xs text-foreground/50">
           <span>{item.author}</span>
-          <span className="flex items-center gap-1">
+          <span className="flex items-center gap-1 text-[color:var(--neon-teal)]">
             <TrendingUp className="h-3 w-3" /> {item.trendingScore}
           </span>
         </div>
@@ -123,7 +124,7 @@ export function ContentCard({ item, section, index, orderedIds, draggable = true
             href={item.url}
             target="_blank"
             rel="noreferrer"
-            className="mt-2 inline-flex items-center justify-center rounded-lg bg-indigo-500 px-3 py-2 text-sm font-medium text-white transition hover:bg-indigo-600"
+            className="neon-text mt-2 inline-flex items-center justify-center rounded-lg border border-[color:var(--neon-teal)] bg-[color:var(--neon-teal)]/10 px-3 py-2 text-sm font-medium text-[color:var(--neon-teal)] shadow-[var(--glow-teal)] transition hover:bg-[color:var(--neon-teal)]/20"
           >
             {item.ctaLabel}
           </a>
@@ -131,7 +132,7 @@ export function ContentCard({ item, section, index, orderedIds, draggable = true
           <button
             type="button"
             onClick={() => setDetailOpen(true)}
-            className="mt-2 inline-flex items-center justify-center rounded-lg bg-indigo-500 px-3 py-2 text-sm font-medium text-white transition hover:bg-indigo-600"
+            className="neon-text mt-2 inline-flex items-center justify-center rounded-lg border border-[color:var(--neon-teal)] bg-[color:var(--neon-teal)]/10 px-3 py-2 text-sm font-medium text-[color:var(--neon-teal)] shadow-[var(--glow-teal)] transition hover:bg-[color:var(--neon-teal)]/20"
           >
             {item.ctaLabel}
           </button>

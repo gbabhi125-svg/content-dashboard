@@ -30,17 +30,17 @@ export function LoginScreen() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="w-full max-w-sm rounded-xl border border-border-color bg-surface p-8 shadow-sm"
+        className="glass-panel w-full max-w-sm rounded-xl p-8"
       >
         <div className="mb-6 flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-500 font-bold text-white">
+          <div className="neon-text flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--neon-teal)] text-[color:var(--neon-teal)] shadow-[var(--glow-teal)]">
             C
           </div>
-          <span className="text-lg font-semibold text-foreground">ContentHub</span>
+          <span className="neon-text text-lg font-semibold text-foreground">ContentHub</span>
         </div>
 
         <h1 className="text-xl font-semibold text-foreground">Sign in to continue</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-foreground/60">
           No real account needed for this demo - any name and email will get you in.
         </p>
 
@@ -55,7 +55,7 @@ export function LoginScreen() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Jane Doe"
-              className="w-full rounded-lg border border-border-color bg-surface px-3 py-2 text-sm outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-900"
+              className="w-full rounded-lg border border-border-color bg-transparent px-3 py-2 text-sm outline-none focus:border-[color:var(--neon-teal)] focus:shadow-[var(--glow-teal)]"
             />
           </div>
 
@@ -71,15 +71,15 @@ export function LoginScreen() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="jane@example.com"
-              className="w-full rounded-lg border border-border-color bg-surface px-3 py-2 text-sm outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-900"
+              className="w-full rounded-lg border border-border-color bg-transparent px-3 py-2 text-sm outline-none focus:border-[color:var(--neon-teal)] focus:shadow-[var(--glow-teal)]"
             />
           </div>
 
-          {error && <p className="text-sm text-rose-500">{error}</p>}
+          {error && <p className="text-sm text-[color:var(--neon-pink)]">{error}</p>}
 
           <button
             type="submit"
-            className="mt-2 w-full rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-600"
+            className="neon-text mt-2 w-full rounded-lg border border-[color:var(--neon-teal)] bg-[color:var(--neon-teal)]/10 px-4 py-2 text-sm font-medium text-[color:var(--neon-teal)] shadow-[var(--glow-teal)] transition hover:bg-[color:var(--neon-teal)]/20"
           >
             Continue
           </button>

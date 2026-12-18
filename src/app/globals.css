@@ -1,21 +1,36 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap");
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --surface: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border-color: #e2e8f0;
+  /* "Night" mode (default) - deep space navy, premium glow over glass */
+  --background: #0a0a16;
+  --foreground: #eceaf8;
+  --surface: rgba(255, 255, 255, 0.055);
+  --surface-muted: rgba(255, 255, 255, 0.08);
+  --border-color: rgba(167, 139, 250, 0.22);
+  --neon-teal: #2dd4bf;
+  --neon-pink: #e879c9;
+  --neon-purple: #a78bfa;
+  --glow-teal: 0 0 24px rgba(45, 212, 191, 0.25);
+  --glow-pink: 0 0 24px rgba(232, 121, 201, 0.25);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono-display: var(--font-display);
 }
 
+/* "Dusk" mode - a lighter violet-dawn take on the same palette */
 .dark {
-  --background: #0b1120;
-  --foreground: #e2e8f0;
-  --surface: #121a2b;
-  --surface-muted: #1a2438;
-  --border-color: #253149;
+  --background: #171231;
+  --foreground: #f5f2ff;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-muted: rgba(255, 255, 255, 0.11);
+  --border-color: rgba(232, 180, 250, 0.3);
+  --neon-teal: #5eead4;
+  --neon-pink: #f0a8e0;
+  --neon-purple: #c4b5fd;
+  --glow-teal: 0 0 26px rgba(94, 234, 212, 0.3);
+  --glow-pink: 0 0 26px rgba(240, 168, 224, 0.3);
 }
 
 @theme inline {
@@ -27,11 +42,46 @@
 }
 
 body {
+  position: relative;
   background: var(--background);
   color: var(--foreground);
-  font-family:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--font-display);
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Soft blurred glow orbs behind everything, like a nebula - the premium-dark-SaaS
+   look. Fixed + behind content, never intercepts clicks. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(640px circle at 15% 10%, rgba(167, 139, 250, 0.22), transparent 60%),
+    radial-gradient(560px circle at 90% 25%, rgba(45, 212, 191, 0.16), transparent 60%),
+    radial-gradient(520px circle at 70% 90%, rgba(232, 121, 201, 0.14), transparent 60%);
+  filter: blur(40px);
+}
+
+/* Glassmorphism surface: frosted, translucent, neon-rimmed. Use on cards,
+   modals, banners - anything meant to look like it's floating over the grid. */
+.glass-panel {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--glow-teal);
+}
+
+.glass-panel-pink {
+  border-color: rgba(255, 47, 168, 0.3);
+  box-shadow: var(--glow-pink);
+}
+
+.neon-text {
+  font-family: var(--font-mono-display);
+  letter-spacing: 0.04em;
 }
 
 ::-webkit-scrollbar {
@@ -39,6 +89,7 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
+  background: var(--neon-teal);
   border-radius: 9999px;
+  box-shadow: var(--glow-teal);
 }

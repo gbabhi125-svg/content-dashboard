@@ -34,7 +34,7 @@ export function PreferencesPanel({ open, onClose }: { open: boolean; onClose: ()
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-40 bg-black/40"
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
           />
           <motion.aside
             role="dialog"
@@ -43,21 +43,23 @@ export function PreferencesPanel({ open, onClose }: { open: boolean; onClose: ()
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 300 }}
-            className="fixed right-0 top-0 z-50 h-full w-full max-w-sm border-l border-border-color bg-surface p-6 shadow-xl"
+            className="glass-panel fixed right-0 top-0 z-50 h-full w-full max-w-sm rounded-none border-y-0 border-r-0 p-6"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-foreground">{t("preferences_title")}</h2>
+              <h2 className="neon-text text-lg font-semibold text-foreground">
+                {t("preferences_title")}
+              </h2>
               <button
                 type="button"
                 aria-label="Close preferences"
                 onClick={onClose}
-                className="rounded-full p-1 text-slate-400 hover:bg-surface-muted"
+                className="rounded-full p-1 text-foreground/40 hover:bg-surface-muted hover:text-[color:var(--neon-pink)]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <p className="mt-2 text-sm text-slate-500">{t("preferences_description")}</p>
+            <p className="mt-2 text-sm text-foreground/60">{t("preferences_description")}</p>
 
             <fieldset className="mt-6 grid grid-cols-2 gap-2">
               <legend className="sr-only">Favorite categories</legend>
@@ -67,10 +69,10 @@ export function PreferencesPanel({ open, onClose }: { open: boolean; onClose: ()
                   <label
                     key={category}
                     className={clsx(
-                      "flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm transition",
+                      "neon-text flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm transition",
                       checked
-                        ? "border-indigo-400 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300"
-                        : "border-border-color text-slate-500 hover:bg-surface-muted"
+                        ? "border-[color:var(--neon-teal)] bg-[color:var(--neon-teal)]/10 text-[color:var(--neon-teal)] shadow-[var(--glow-teal)]"
+                        : "border-border-color text-foreground/50 hover:bg-surface-muted"
                     )}
                   >
                     {t(`category_${category}`)}
