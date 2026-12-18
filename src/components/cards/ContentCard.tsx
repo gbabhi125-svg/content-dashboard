@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { motion } from "framer-motion";
 import { useDrag, useDrop } from "react-dnd";
 import { Heart, TrendingUp } from "lucide-react";
@@ -10,6 +10,7 @@ import type { ContentItem } from "@/types/content";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { toggleFavorite } from "@/store/slices/favoritesSlice";
 import { reorder } from "@/store/slices/feedOrderSlice";
+import { ContentDetailModal } from "./ContentDetailModal";
 
 const DRAG_TYPE = "CONTENT_CARD";
 
@@ -29,6 +30,11 @@ interface DragItem {
 export function ContentCard({ item, section, index, orderedIds, draggable = true }: ContentCardProps) {
   const dispatch = useAppDispatch();
   const isFavorite = useAppSelector((state) => Boolean(state.favorites.items[item.id]));
+  const [detailOpen, setDetailOpen] = useState(false);
+  // Mock items have no real page to send the user to - open an in-app detail
+  // view instead of a link that goes nowhere. Real API items (once API keys
+  // are configured) get an actual external link.
+  const hasRealUrl = item.url !== "#";
 
   const [{ isDragging }, drag] = useDrag<DragItem, void, { isDragging: boolean }>({
     type: DRAG_TYPE,
@@ -112,15 +118,27 @@ export function ContentCard({ item, section, index, orderedIds, draggable = true
           </span>
         </div>
 
-        <a
-          href={item.url}
-          target={item.url !== "#" ? "_blank" : undefined}
-          rel="noreferrer"
-          className="mt-2 inline-flex items-center justify-center rounded-lg bg-indigo-500 px-3 py-2 text-sm font-medium text-white transition hover:bg-indigo-600"
-        >
-          {item.ctaLabel}
-        </a>
+        {hasRealUrl ? (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-2 inline-flex items-center justify-center rounded-lg bg-indigo-500 px-3 py-2 text-sm font-medium text-white transition hover:bg-indigo-600"
+          >
+            {item.ctaLabel}
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setDetailOpen(true)}
+            className="mt-2 inline-flex items-center justify-center rounded-lg bg-indigo-500 px-3 py-2 text-sm font-medium text-white transition hover:bg-indigo-600"
+          >
+            {item.ctaLabel}
+          </button>
+        )}
       </div>
+
+      <ContentDetailModal item={detailOpen ? item : null} onClose={() => setDetailOpen(false)} />
     </motion.div>
   );
 }
