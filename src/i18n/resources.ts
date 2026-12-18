@@ -1,0 +1,88 @@
+export const resources = {
+  en: {
+    translation: {
+      app_name: "ContentHub",
+      nav_feed: "Personalized Feed",
+      nav_trending: "Trending",
+      nav_favorites: "Favorites",
+      nav_preferences: "Preferences",
+      section_feed: "Personalized Feed",
+      section_trending: "Trending Now",
+      section_favorites: "Your Favorites",
+      search_placeholder: "Search news, recommendations, posts...",
+      search_clear: "Clear search",
+      preferences_title: "Content preferences",
+      preferences_description:
+        "Choose the categories you care about. Your feed, trending items, and search are all filtered by this selection and saved automatically.",
+      preferences_language: "Language",
+      category_technology: "Technology",
+      category_sports: "Sports",
+      category_finance: "Finance",
+      category_entertainment: "Entertainment",
+      category_health: "Health",
+      category_science: "Science",
+      empty_feed_title: "No content matches your filters",
+      empty_feed_description:
+        "Try selecting more categories in Preferences or clearing your search.",
+      empty_favorites_title: "No favorites yet",
+      empty_favorites_description: "Tap the heart icon on any card to save it here.",
+      empty_trending_title: "Nothing trending yet",
+      empty_trending_description: "Check back soon.",
+      error_feed_title: "Couldn't load your feed",
+      error_feed_description:
+        "Something went wrong while fetching content. Please try again shortly.",
+      caught_up: "You're all caught up.",
+      live_new_posts_one: "1 new update available",
+      live_new_posts_other: "{{count}} new updates available",
+      live_show: "Show",
+      sign_out: "Sign out",
+      edit_profile: "Edit profile",
+    },
+  },
+  hi: {
+    translation: {
+      app_name: "कंटेंटहब",
+      nav_feed: "पर्सनलाइज़्ड फ़ीड",
+      nav_trending: "ट्रेंडिंग",
+      nav_favorites: "पसंदीदा",
+      nav_preferences: "प्राथमिकताएँ",
+      section_feed: "पर्सनलाइज़्ड फ़ीड",
+      section_trending: "अभी ट्रेंड में",
+      section_favorites: "आपके पसंदीदा",
+      search_placeholder: "न्यूज़, सुझाव, पोस्ट खोजें...",
+      search_clear: "खोज हटाएं",
+      preferences_title: "कंटेंट प्राथमिकताएँ",
+      preferences_description:
+        "वे श्रेणियां चुनें जिनमें आपकी रुचि है। आपकी फ़ीड, ट्रेंडिंग और खोज सभी इस चयन के अनुसार फ़िल्टर होंगी और अपने आप सेव हो जाएंगी।",
+      preferences_language: "भाषा",
+      category_technology: "तकनीक",
+      category_sports: "खेल",
+      category_finance: "वित्त",
+      category_entertainment: "मनोरंजन",
+      category_health: "स्वास्थ्य",
+      category_science: "विज्ञान",
+      empty_feed_title: "आपके फ़िल्टर से कोई कंटेंट मेल नहीं खाता",
+      empty_feed_description:
+        "प्राथमिकताओं में और श्रेणियां चुनें या खोज हटाकर देखें।",
+      empty_favorites_title: "अभी तक कोई पसंदीदा नहीं",
+      empty_favorites_description: "किसी भी कार्ड पर दिल वाले आइकन को दबाकर उसे यहाँ सेव करें।",
+      empty_trending_title: "अभी कुछ भी ट्रेंड में नहीं है",
+      empty_trending_description: "कुछ देर बाद फिर देखें।",
+      error_feed_title: "फ़ीड लोड नहीं हो सकी",
+      error_feed_description: "कंटेंट लाते समय कुछ गड़बड़ हो गई। कृपया थोड़ी देर बाद फिर कोशिश करें।",
+      caught_up: "आप सब कुछ देख चुके हैं।",
+      live_new_posts_one: "1 नया अपडेट उपलब्ध है",
+      live_new_posts_other: "{{count}} नए अपडेट उपलब्ध हैं",
+      live_show: "दिखाएं",
+      sign_out: "साइन आउट",
+      edit_profile: "प्रोफ़ाइल संपादित करें",
+    },
+  },
+} as const;
+
+export type SupportedLanguage = keyof typeof resources;
+
+export const SUPPORTED_LANGUAGES: { code: SupportedLanguage; label: string }[] = [
+  { code: "en", label: "English" },
+  { code: "hi", label: "हिन्दी" },
+];

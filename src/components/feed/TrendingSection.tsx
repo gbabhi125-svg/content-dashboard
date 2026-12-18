@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n/config";
 import { ContentGrid } from "./ContentGrid";
 import { Spinner } from "@/components/ui/Spinner";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -12,6 +14,7 @@ import type { ContentSource } from "@/types/content";
 const SOURCES: ContentSource[] = ["news", "recommendation", "social"];
 
 export function TrendingSection() {
+  const { t } = useTranslation();
   const categories = useAppSelector((state) => state.preferences.categories);
   const rawSearch = useAppSelector((state) => state.ui.searchQuery);
   const search = useDebouncedValue(rawSearch);
@@ -39,14 +42,16 @@ export function TrendingSection() {
     return (
       <EmptyState
         variant="error"
-        title="Couldn't load trending content"
-        description="Please try again shortly."
+        title={t("error_feed_title")}
+        description={t("error_feed_description")}
       />
     );
   }
 
   if (trending.length === 0) {
-    return <EmptyState title="Nothing trending yet" description="Check back soon." />;
+    return (
+      <EmptyState title={t("empty_trending_title")} description={t("empty_trending_description")} />
+    );
   }
 
   return <ContentGrid section="trending" items={trending} />;

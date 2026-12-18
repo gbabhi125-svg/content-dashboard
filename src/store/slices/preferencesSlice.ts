@@ -1,16 +1,19 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import type { ContentCategory } from "@/types/content";
+import type { SupportedLanguage } from "@/i18n/resources";
 
 export interface PreferencesState {
   categories: ContentCategory[];
   darkMode: boolean;
   socialHashtags: string[];
+  language: SupportedLanguage;
 }
 
 const initialState: PreferencesState = {
   categories: ["technology", "entertainment"],
   darkMode: false,
   socialHashtags: ["tech", "music"],
+  language: "en",
 };
 
 const preferencesSlice = createSlice({
@@ -37,9 +40,18 @@ const preferencesSlice = createSlice({
     setSocialHashtags(state, action: PayloadAction<string[]>) {
       state.socialHashtags = action.payload;
     },
+    setLanguage(state, action: PayloadAction<SupportedLanguage>) {
+      state.language = action.payload;
+    },
   },
 });
 
-export const { toggleCategory, setCategories, toggleDarkMode, setDarkMode, setSocialHashtags } =
-  preferencesSlice.actions;
+export const {
+  toggleCategory,
+  setCategories,
+  toggleDarkMode,
+  setDarkMode,
+  setSocialHashtags,
+  setLanguage,
+} = preferencesSlice.actions;
 export default preferencesSlice.reducer;

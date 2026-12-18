@@ -12,6 +12,7 @@ describe("preferencesSlice", () => {
     categories: ["technology", "entertainment"] as ContentCategory[],
     darkMode: false,
     socialHashtags: ["tech", "music"],
+    language: "en",
   };
 
   it("adds a category that is not yet selected", () => {

@@ -1,10 +1,13 @@
 "use client";
 
 import { Search, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n/config";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { setSearchQuery } from "@/store/slices/uiSlice";
 
 export function SearchBar() {
+  const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const query = useAppSelector((state) => state.ui.searchQuery);
 
@@ -18,7 +21,7 @@ export function SearchBar() {
         type="text"
         role="searchbox"
         aria-label="Search content"
-        placeholder="Search news, recommendations, posts..."
+        placeholder={t("search_placeholder")}
         value={query}
         onChange={(e) => dispatch(setSearchQuery(e.target.value))}
         className="w-full rounded-full border border-border-color bg-surface py-2 pl-9 pr-9 text-sm outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-900"
