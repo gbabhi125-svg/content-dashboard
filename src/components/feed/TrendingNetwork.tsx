@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { ContentCategory, ContentItem } from "@/types/content";
 import { ContentDetailModal } from "@/components/cards/ContentDetailModal";
 
@@ -42,7 +42,10 @@ export function TrendingNetwork({ items }: { items: ContentItem[] }) {
   });
 
   return (
-    <div className="glass-panel mb-6 overflow-hidden rounded-2xl p-2">
+    <div
+      className="obsidian-card mb-6 overflow-hidden rounded-2xl p-2"
+      style={{ "--glow-color": "rgba(232, 121, 201, 0.35)", "--glow-x": "10%", "--glow-y": "0%" } as CSSProperties}
+    >
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"

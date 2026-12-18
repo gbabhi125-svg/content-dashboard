@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { useAppDispatch } from "@/store/hooks";
 import { signIn } from "@/store/slices/authSlice";
@@ -30,7 +30,8 @@ export function LoginScreen() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="glass-panel w-full max-w-sm rounded-xl p-8"
+        className="obsidian-card w-full max-w-sm rounded-2xl p-8"
+        style={{ "--glow-color": "rgba(45, 212, 191, 0.4)", "--glow-x": "90%", "--glow-y": "0%" } as CSSProperties}
       >
         <div className="mb-6 flex items-center gap-2">
           <div className="neon-text flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--neon-teal)] text-[color:var(--neon-teal)] shadow-[var(--glow-teal)]">

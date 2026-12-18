@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import "@/i18n/config";
 import type { ContentCategory, ContentItem } from "@/types/content";
@@ -52,7 +52,10 @@ export function CategoryDonut({ items }: { items: ContentItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <div className="glass-panel mb-6 flex items-center gap-5 rounded-2xl p-4">
+    <div
+      className="obsidian-card mb-6 flex items-center gap-5 rounded-2xl p-4"
+      style={{ "--glow-color": "rgba(167, 139, 250, 0.4)", "--glow-x": "95%", "--glow-y": "100%" } as CSSProperties}
+    >
       <svg
         width="80"
         height="80"
